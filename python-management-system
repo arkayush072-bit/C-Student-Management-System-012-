@@ -1,0 +1,129 @@
+class Student:
+    def __init__(self, roll_no, name, age, course, marks):
+        self.roll_no = roll_no
+        self.name = name
+        self.age = age
+        self.course = course
+        self.marks = marks
+
+# Global list to hold student records in memory
+students = []
+
+def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt).strip())
+        except ValueError:
+            print("Invalid input! Please enter a valid integer.")
+
+def get_float(prompt):
+    while True:
+        try:
+            return float(input(prompt).strip())
+        except ValueError:
+            print("Invalid input! Please enter a valid number.")
+
+def add_student():
+    print("\n---------- ADD STUDENT ----------")
+    roll_no = get_int("Enter Roll Number: ")
+
+    if any(s.roll_no == roll_no for s in students):
+        print("Error: Roll number already exists!")
+        return
+
+    name = input("Enter Name: ").strip()
+    age = get_int("Enter Age: ")
+    course = input("Enter Course: ").strip()
+    marks = get_float("Enter Marks: ")
+
+    students.append(Student(roll_no, name, age, course, marks))
+    print("\nStudent added successfully!")
+
+def display_students():
+    print("\n---------------- STUDENT RECORDS ----------------")
+    if not students:
+        print("No student records found.")
+        return
+
+    print(f"{'Roll No':<10}{'Name':<25}{'Age':<10}{'Course':<20}{'Marks':<10}")
+    print("-" * 65)
+    for s in students:
+        print(f"{s.roll_no:<10}{s.name:<25}{s.age:<10}{s.course:<20}{s.marks:<10.2f}")
+
+def search_student():
+    print("\n---------- SEARCH STUDENT ----------")
+    roll_no = get_int("Enter Roll Number: ")
+
+    for s in students:
+        if s.roll_no == roll_no:
+            print("\nStudent Found!")
+            print(f"Roll Number : {s.roll_no}")
+            print(f"Name        : {s.name}")
+            print(f"Age         : {s.age}")
+            print(f"Course      : {s.course}")
+            print(f"Marks       : {s.marks}")
+            return
+
+    print(f"\nStudent with Roll Number {roll_no} not found.")
+
+def update_student():
+    print("\n---------- UPDATE STUDENT ----------")
+    roll_no = get_int("Enter Roll Number: ")
+
+    for s in students:
+        if s.roll_no == roll_no:
+            print("\nEnter New Details")
+            s.name = input("Enter Name: ").strip()
+            s.age = get_int("Enter Age: ")
+            s.course = input("Enter Course: ").strip()
+            s.marks = get_float("Enter Marks: ")
+            print("\nStudent updated successfully!")
+            return
+
+    print(f"\nStudent with Roll Number {roll_no} not found.")
+
+def delete_student():
+    print("\n---------- DELETE STUDENT ----------")
+    roll_no = get_int("Enter Roll Number: ")
+
+    for i, s in enumerate(students):
+        if s.roll_no == roll_no:
+            del students[i]
+            print("\nStudent deleted successfully!")
+            return
+
+    print(f"\nStudent with Roll Number {roll_no} not found.")
+
+def main():
+    while True:
+        print("\n=====================================")
+        print("       STUDENT MANAGEMENT SYSTEM")
+        print("=====================================")
+        print("1. Add Student")
+        print("2. Display All Students")
+        print("3. Search Student")
+        print("4. Update Student")
+        print("5. Delete Student")
+        print("6. Exit")
+        print("=====================================")
+
+        choice = get_int("Enter your choice: ")
+
+        if choice == 1:
+            add_student()
+        elif choice == 2:
+            display_students()
+        elif choice == 3:
+            search_student()
+        elif choice == 4:
+            update_student()
+        elif choice == 5:
+            delete_student()
+        elif choice == 6:
+            print("\nThank you for using the system!")
+            break
+        else:
+            print("\nInvalid choice! Please try again.")
+
+if __name__ == "__main__":
+    main()
